@@ -1,0 +1,31 @@
+{% extends "doctor_home.html" %}
+{% block content %}
+
+<div class="p-8">
+    <h1 class="text-3xl font-bold mb-4">My Prescriptions</h1>
+
+    <table class="table-auto w-full border">
+        <thead>
+            <tr class="bg-gray-300">
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Medicine</th>
+                <th>Note</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for p in prescriptions %}
+            <tr class="border-b">
+                <td>{{ p.patient.admin.first_name }}</td>
+                <td>{{ p.date }}</td>
+                <td>{{ p.medicine }}</td>
+                <td>{{ p.note }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4" class="text-center">No prescriptions found</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

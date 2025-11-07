@@ -1,0 +1,46 @@
+{% extends "doctor_home.html" %}
+{% block content %}
+
+<div class="p-6">
+    <h2 class="text-3xl font-bold text-center mb-6">Patient List</h2>
+
+    <div class="overflow-x-auto bg-white shadow rounded-lg p-4">
+        <table class="min-w-full border text-center">
+            <thead class="bg-blue-600 text-white">
+                <tr>
+                    <th class="py-2 px-4">#</th>
+                    <th class="py-2 px-4">Name</th>
+                    <th class="py-2 px-4">Email</th>
+                    <th class="py-2 px-4">Gender</th>
+                    <th class="py-2 px-4">Address</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in patients %}
+                <tr class="border-b">
+                    <td class="py-2 px-4">{{ forloop.counter }}</td>
+
+                    <td class="py-2 px-4">
+                        {{ p.admin.first_name }} {{ p.admin.last_name }}
+                    </td>
+
+                    <td class="py-2 px-4">{{ p.admin.email }}</td>
+
+                    <td class="py-2 px-4">{{ p.gender|default:"—" }}</td>
+
+                    <td class="py-2 px-4">{{ p.address|default:"—" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="py-4 text-gray-500">
+                        No patients found
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

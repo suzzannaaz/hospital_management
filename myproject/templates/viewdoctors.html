@@ -1,0 +1,82 @@
+{% extends "admin_home.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="p-6">
+    <h2 class="text-3xl font-bold text-center mb-6">Doctors List</h2>
+
+    <div class="overflow-x-auto bg-white shadow rounded-lg p-4">
+        <table class="min-w-full border text-center">
+            <thead class="bg-blue-600 text-white">
+            <tr>
+                <th class="py-2 px-4">#</th>
+                <th class="py-2 px-4">Profile</th>
+                <th class="py-2 px-4">Name</th>
+                <th class="py-2 px-4">Email</th>
+                <th class="py-2 px-4">Specialization</th>
+                <th class="py-2 px-4">Phone</th>
+                <th class="py-2 px-4">Status</th>
+                <th class="py-2 px-4">Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% if doctors %}
+                {% for d in doctors %}
+                <tr class="border-b">
+                    <td class="py-2 px-4">{{ forloop.counter }}</td>
+
+                    <td class="py-2 px-4">
+                        {% if d.admin.profile_pic %}
+                            <img src="{{ d.admin.profile_pic.url }}" class="w-12 h-12 rounded-full object-cover">
+                        {% else %}
+                            <img src="{% static 'images/default_user.png' %}" class="w-12 h-12 rounded-full object-cover">
+                        {% endif %}
+                    </td>
+
+                    <td class="py-2 px-4">{{ d.admin.first_name }} {{ d.admin.last_name }}</td>
+                    <td class="py-2 px-4">{{ d.admin.email }}</td>
+                    <td class="py-2 px-4">{{ d.specialization|default:"—" }}</td>
+                    <td class="py-2 px-4">{{ d.phone|default:"—" }}</td>
+
+                    <td class="py-2 px-4">
+                        {% if d.status %}
+                            <span class="text-green-600 font-semibold">Approved</span>
+                        {% else %}
+                            <span class="text-red-600 font-semibold">Pending</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="py-2 px-4 space-x-2">
+
+                        {% if not d.status %}
+                            <a href="{% url 'approve_doctor' d.id %}" class="px-3 py-1 bg-green-600 text-white rounded">
+                                Approve
+                            </a>
+                        {% else %}
+                            <a href="{% url 'reject_doctor' d.id %}" class="px-3 py-1 bg-yellow-500 text-white rounded">
+                                Reject
+                            </a>
+                        {% endif %}
+
+                        <a href="{% url 'delete_doctor' d.id %}"
+                           onclick="return confirm('Delete doctor?')"
+                           class="px-3 py-1 bg-red-600 text-white rounded">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="8" class="py-4 text-gray-500">No doctors found</td>
+                </tr>
+            {% endif %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+{% endblock %}

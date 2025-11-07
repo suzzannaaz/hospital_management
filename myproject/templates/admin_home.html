@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="p-8">
+    <h1 class="text-3xl font-bold">Welcome Admin, {{ user.first_name }}</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-8">
+
+        <!-- View Doctors -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-xl font-semibold">View Doctors</h2>
+            <p class="text-gray-500 mt-2">View all registered doctors</p>
+            <a href="{% url 'view_doctors' %}"
+               class="text-blue-600 underline mt-4 inline-block">
+               Open
+            </a>
+        </div>
+
+        <!-- View Patients -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-xl font-semibold">View Patients</h2>
+            <p class="text-gray-500 mt-2">View all registered patients</p>
+            <a href="{% url 'view_patients' %}"
+               class="text-blue-600 underline mt-4 inline-block">
+               Open
+            </a>
+        </div>
+
+        <!-- View Feedback -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-xl font-semibold">View Feedback</h2>
+            <p class="text-gray-500 mt-2">View feedback from users</p>
+            <a href="{% url 'view_feedback' %}"
+               class="text-blue-600 underline mt-4 inline-block">
+               Open
+            </a>
+        </div>
+
+        <!-- Add Medicines -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-xl font-semibold">Add Medicines</h2>
+            <p class="text-gray-500 mt-2">Add new medicines to inventory</p>
+            <a href="{% url 'add_medicines' %}"
+               class="text-blue-600 underline mt-4 inline-block">
+               Open
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

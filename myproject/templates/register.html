@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'login.css' %}">
+</head>
+<body>
+
+<form action="{% url 'register' %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h1>Register</h1>
+
+    <input type="text" name="first_name" placeholder="First Name" required><br>
+    <input type="text" name="last_name" placeholder="Last Name" required><br>
+    <input type="text" name="username" placeholder="Username" required><br>
+    <input type="email" name="email" placeholder="Email" required><br>
+    <input type="password" name="password" placeholder="Password" required><br>
+
+    <!-- User Type -->
+    <select name="user_type" required id="userTypeSelect" onchange="toggleFields()">
+        <option value="2">Doctor</option>
+        <option value="3">Patient</option>
+    </select><br>
+
+    <!-- Doctor-only fields -->
+    <div id="doctorFields" style="display:none;">
+        <input type="text" name="specialization" placeholder="Specialization"><br>
+        <input type="text" name="phone" placeholder="Phone Number"><br>
+    </div>
+
+    <!-- Patient-only fields -->
+    <div id="patientFields" style="display:none;">
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select><br>
+
+        <textarea name="address" placeholder="Address" required></textarea><br>
+    </div>
+
+    <input type="file" name="profile_pic"><br>
+
+    <button type="submit" class="btn">Register</button>
+</form>
+
+<script>
+function toggleFields() {
+    const type = document.getElementById("userTypeSelect").value;
+
+    if (type == "2") {   // Doctor
+        document.getElementById("doctorFields").style.display = "block";
+        document.getElementById("patientFields").style.display = "none";
+    }
+    else {               // Patient
+        document.getElementById("doctorFields").style.display = "none";
+        document.getElementById("patientFields").style.display = "block";
+    }
+}
+toggleFields();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% extends "admin_home.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="p-6">
+    <h2 class="text-3xl font-bold text-center mb-6">Patients List</h2>
+
+    <div class="overflow-x-auto bg-white shadow rounded-lg p-4">
+        <table class="min-w-full border text-center">
+            <thead class="bg-blue-600 text-white">
+            <tr>
+                <th class="py-2 px-4">#</th>
+                <th class="py-2 px-4">Profile</th>
+                <th class="py-2 px-4">Name</th>
+                <th class="py-2 px-4">Email</th>
+                <th class="py-2 px-4">Gender</th>
+                <th class="py-2 px-4">Address</th>
+                <th class="py-2 px-4">Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% if patients %}
+                {% for p in patients %}
+                <tr class="border-b">
+                    <td class="py-2 px-4">{{ forloop.counter }}</td>
+
+                    <td class="py-2 px-4">
+                        {% if p.admin.profile_pic %}
+                            <img src="{{ p.admin.profile_pic.url }}" class="w-12 h-12 rounded-full object-cover">
+                        {% else %}
+                            <img src="{% static 'images/default_user.png' %}" class="w-12 h-12 rounded-full object-cover">
+                        {% endif %}
+                    </td>
+
+                    <td class="py-2 px-4">{{ p.admin.first_name }} {{ p.admin.last_name }}</td>
+                    <td class="py-2 px-4">{{ p.admin.email }}</td>
+                    <td class="py-2 px-4">{{ p.gender|default:"—" }}</td>
+                    <td class="py-2 px-4">{{ p.address|default:"—" }}</td>
+
+                    <td class="py-2 px-4 space-x-2">
+                        <a href="{% url 'delete_patient' p.id %}"
+                           onclick="return confirm('Delete patient?')"
+                           class="px-3 py-1 bg-red-600 text-white rounded">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="7" class="py-4 text-gray-500">No patients found</td>
+                </tr>
+            {% endif %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+{% endblock %}

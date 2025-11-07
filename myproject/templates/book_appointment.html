@@ -1,0 +1,55 @@
+{% extends "patient_home.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4" style="border-radius: 12px;">
+        <h2 class="mb-4 text-center">Book Appointment</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Doctor -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Select Doctor</label>
+                <select name="doctor" class="form-select" required>
+                    <option value="">-- Choose Doctor --</option>
+                    {% for d in doctors %}
+                        <option value="{{ d.id }}">{{ d.admin.first_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Date -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Date & Time</label>
+                <input
+                    type="datetime-local"
+                    name="appointment_date"
+                    class="form-control"
+                    required
+                >
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Description</label>
+                <textarea
+                    name="description"
+                    class="form-control"
+                    rows="3"
+                ></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary w-50">
+                    Book Appointment
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

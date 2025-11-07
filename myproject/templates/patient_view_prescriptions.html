@@ -1,0 +1,54 @@
+{% extends "patient_home.html" %}
+{% block content %}
+
+<div class="p-8">
+    <h1 class="text-3xl font-bold mb-6">My Prescriptions</h1>
+
+    {% if prescriptions %}
+        <div class="space-y-4">
+            {% for prescription in prescriptions %}
+            <div class="bg-white p-6 rounded-xl shadow">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">Dr. {{ prescription.doctor.admin.first_name }} {{ prescription.doctor.admin.last_name }}</h3>
+                        <p class="text-gray-500 text-sm">{{ prescription.created_at|date:"F d, Y - g:i A" }}</p>
+                    </div>
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">
+                        {{ prescription.appointment.status }}
+                    </span>
+                </div>
+
+                <div class="border-t pt-4">
+                    <div class="mb-3">
+                        <h4 class="font-semibold text-gray-700">Medicine Prescribed:</h4>
+                        <p class="text-gray-900 mt-1 whitespace-pre-line">{{ prescription.medicine }}</p>
+                    </div>
+
+                    {% if prescription.note %}
+                    <div>
+                        <h4 class="font-semibold text-gray-700">Doctor's Note:</h4>
+                        <p class="text-gray-900 mt-1 whitespace-pre-line">{{ prescription.note }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="mt-4 pt-4 border-t text-sm text-gray-500">
+                    <p><strong>Appointment Date:</strong> {{ prescription.appointment.appointment_date|date:"F d, Y" }}</p>
+
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="bg-gray-50 p-8 rounded-xl text-center">
+            <p class="text-gray-500 text-lg">No prescriptions found.</p>
+            <p class="text-gray-400 mt-2">Your prescriptions will appear here after doctor consultations.</p>
+        </div>
+    {% endif %}
+
+    <div class="mt-6">
+        <a href="{% url 'patient_home' %}" class="text-blue-600 hover:underline">← Back to Dashboard</a>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="p-8">
+    <h1 class="text-3xl font-bold">Welcome {{ user.first_name }}</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+
+        <!-- View Doctors -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-xl font-semibold">View Doctors</h2>
+            <p class="text-gray-500 mt-2">Check available doctors</p>
+            <a href="{% url 'patient_view_doctors' %}"
+   class="text-blue-600 underline mt-4 inline-block">
+   Open
+</a>
+        </div>
+
+        <!-- Book Appointment -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-xl font-semibold">Book Appointment</h2>
+            <p class="text-gray-500 mt-2">Schedule doctor visit</p>
+            <a href="{% url 'book_appointment' %}"
+               class="text-blue-600 underline mt-4 inline-block">
+               Book Now
+            </a>
+        </div>
+
+        <!-- View Appointments -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-xl font-semibold">My Appointments</h2>
+            <p class="text-gray-500 mt-2">Track your bookings</p>
+            <a href="{% url 'patient_viewappointments' %}"
+               class="text-blue-600 underline mt-4 inline-block">
+               View
+            </a>
+        </div>
+<!-- View Prescriptions -->
+<div class="bg-white p-6 rounded-xl shadow">
+    <h2 class="text-xl font-semibold">My Prescriptions</h2>
+    <p class="text-gray-500 mt-2">View prescribed medicines</p>
+    <a href="{% url 'patient_view_prescriptions' %}"
+       class="text-blue-600 underline mt-4 inline-block">
+       View
+    </a>
+</div>
+        <!-- View Test Results -->
+<div class="bg-white p-6 rounded-xl shadow">
+    <h2 class="text-xl font-semibold">Test Results</h2>
+    <p class="text-gray-500 mt-2">View your lab reports</p>
+    <a href="{% url 'patient_view_results' %}"
+       class="text-blue-600 underline mt-4 inline-block">
+       View Results
+    </a>
+</div>
+        <!-- Feedback -->
+        <div class="bg-white p-6 rounded-xl shadow">
+            <h2 class="text-xl font-semibold">Give Feedback</h2>
+            <p class="text-gray-500 mt-2">Help us improve</p>
+            <a href="{% url 'submit_feedback' %}"
+               class="text-blue-600 underline mt-4 inline-block">
+               Submit
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
